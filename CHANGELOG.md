@@ -2,6 +2,11 @@
 
 All notable changes to this project.
 
+## [3.4.0] - 2026-12-22
+
+### Added
+- Pointer-intent submenu recipe with a bounded mouse-history heuristic, adaptive rechecks, cancellation, and a local React comparison of immediate, fixed-delay and intent-based hover. Keyboard and touch activation remain independent; geometry and real browser regression tests cover flipped flyouts, pauses and focus return. No new MCP tool or runtime dependency. (designer-mcp#48)
+
 ## [3.3.0] - 2026-11-24
 
 ### Added

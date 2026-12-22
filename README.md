@@ -1,7 +1,7 @@
 # The Designer MCP
 
 <!-- hela:version:start -->
-**MCP server:** `hela-phenotype` · **Version:** `3.3.0` · **Canonical tools:** 28. [Current tool reference](docs/TOOLS.md).
+**MCP server:** `hela-phenotype` · **Version:** `3.4.0` · **Canonical tools:** 28. [Current tool reference](docs/TOOLS.md).
 <!-- hela:version:end -->
 
 > **Part of the [HeLa MCP Ecosystem](https://github.com/Hela-Ecosystem/hela-mcp-ecosystem)** — This server is **HeLa Phenotype (`hela-phenotype`)** — the _Design_ component of the HeLa cellular architecture. See the [ecosystem docs](https://github.com/Hela-Ecosystem/hela-mcp-ecosystem) for profiles, workflows, and multi-client setup.
@@ -326,6 +326,10 @@ examples/
 Skills live here in two forms. `ui-designer` and `color-palette-hunter` are git submodules
 pointing at standalone repos; `motion-designer`, `logo-design`, and `brand-architecture` are in-tree because they are
 tied to this server's tools. See [Development](#development) for the rules that follow from that.
+
+## Pointer-intent submenu recipe
+
+Avoid accidental sibling switching during diagonal mouse movement without delaying keyboard or touch. The [recipe](skills/motion-designer/references/pointer-intent-submenus.md) includes a React comparison of immediate, fixed delay and adaptive pointer intent. Run `npm ci && npm run demo:pointer-intent` from this checkout.
 
 ## Logo design
 

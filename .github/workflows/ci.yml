@@ -26,3 +26,5 @@ jobs:
       - run: npm ci
       - run: npm run build
       - run: npm test
+      - name: Verify pointer-intent in sandboxed Chrome
+        run: npm run test:pointer-intent:browser
