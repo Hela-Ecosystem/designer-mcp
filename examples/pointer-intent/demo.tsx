@@ -76,6 +76,7 @@ function MenuDemo({ mode, label, side }: { mode: IntentMode; label: string; side
   }, [open]);
 
   function show(last = false) {
+    controller.current?.reset();
     setOpen(true);
     requestAnimationFrame(() => rows.current[last ? ROOT_ITEMS.length - 1 : 0]?.focus());
   }
@@ -95,7 +96,6 @@ function MenuDemo({ mode, label, side }: { mode: IntentMode; label: string; side
       <h2>{label}</h2>
       <p className="caption">{mode === "immediate" ? "Switch on entry" : mode === "fixed" ? "Every switch waits 250 ms" : "Delay only while moving toward the flyout"}</p>
       <div ref={root} className={`workspace ${side}`}
-        onPointerMoveCapture={e => { if (e.pointerType === "mouse") controller.current?.point(e.clientX, e.clientY); }}
         onPointerLeave={e => { if (e.pointerType === "mouse") controller.current?.reset(); }}
         onBlur={e => {
           if (e.relatedTarget instanceof Node && !root.current?.contains(e.relatedTarget)) close(false);
@@ -108,7 +108,7 @@ function MenuDemo({ mode, label, side }: { mode: IntentMode; label: string; side
             if (e.key === "Escape" && open) { e.preventDefault(); close(true); }
           }}>Commands <span aria-hidden="true">▾</span></button>
         {open && (
-          <div className="menu-layout">
+          <div className="menu-layout" onPointerMoveCapture={e => { if (e.pointerType === "mouse") controller.current?.point(e.clientX, e.clientY); }}>
             <div ref={parents} id={`${id}-parents`} className="menu parent-menu" role="menu" aria-label="Commands">
               {ROOT_ITEMS.map((item, i) => (
                 <div className="menu-row" role="none" key={item.label}>

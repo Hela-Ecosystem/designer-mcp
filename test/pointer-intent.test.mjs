@@ -71,3 +71,12 @@ test("distinct immediate, fixed and intent behavior; first entry always immediat
   fixed.tick(1); assert.deepEqual(fixed.actions,[1]);
   const first=fixture(); first.c.enter(0,null); assert.deepEqual(first.actions,[0]);
 });
+
+test("first open row discards the approach trajectory from the trigger", () => {
+  const f=fixture();
+  f.c.point(95,-60); f.tick(10); f.c.point(10,20);
+  f.c.enter(0,null);
+  f.tick(10); f.c.point(45,55); f.c.enter(1,0);
+  assert.deepEqual(f.actions,[0]);
+  f.tick(50); assert.deepEqual(f.actions,[0,1]);
+});

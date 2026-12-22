@@ -2,6 +2,11 @@
 
 All notable changes to this project.
 
+## [3.4.1] - 2026-12-22
+
+### Fixed
+- Reset mouse history on opening the menu and start sampling at the first open row; exclude trigger approach from intent. Reject malformed demo request targets with HTTP 400. Make continuous-path browser tests clock-controlled so runner scheduling is not mistaken for a paused pointer.
+
 ## [3.4.0] - 2026-12-22
 
 ### Added

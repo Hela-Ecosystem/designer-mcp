@@ -22,6 +22,7 @@ async function desktop(t, side="right") {
   t.after(()=>context.close());
   const page=await context.newPage();
   const errors=[]; page.on("pageerror",e=>errors.push(e.message)); t.after(()=>assert.deepEqual(errors,[]));
+  await page.clock.install();
   await page.goto(url);
   if (side==="left") await page.getByLabel("Flyout direction").selectOption("left");
   return page;
@@ -42,14 +43,24 @@ async function path(page, mode, side="right", pause=false) {
   await design.hover({position:{x:startX-d.x,y:12}});
   await page.waitForFunction(el=>el.getAttribute("aria-expanded")==="true",await design.elementHandle());
   const panel=await card.getByRole("menu",{name:"Design",exact:true}).boundingBox();
+  // Freeze the browser clock across CDP round trips. Real pointer hit-testing
+  // still happens; advance the virtual clock to model a continuous trajectory
+  // rather than accidentally injecting a 50 ms pause on an oversubscribed runner.
+  await page.clock.pauseAt(new Date(await page.evaluate(() => Date.now()) + 100));
+  await page.mouse.move(startX+direction*3,d.y+14);
+  await page.clock.runFor(10);
   // Move to sibling while aimed at the open flyout's third command.
   const x=startX+direction*d.width*.43, y=b.y+7;
   await page.mouse.move(startX+direction*d.width*.17,d.y+30);
+  await page.clock.runFor(10);
   await page.mouse.move(x,y);
-  if (pause) return {card,design,build};
+  if (pause) { await page.clock.resume(); return {card,design,build}; }
+  await page.clock.runFor(10);
   await page.mouse.move(startX+direction*d.width*.72,b.y+24);
+  await page.clock.runFor(10);
   const endX=side==="right" ? panel.x+12 : panel.x+panel.width-12;
   await page.mouse.move(endX,panel.y+103);
+  await page.clock.resume();
   return {card,design,build};
 }
 
