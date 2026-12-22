@@ -1,0 +1,28 @@
+* { box-sizing: border-box; }
+body { margin: 0; background: #f5f3ee; color: #202322; font: 16px/1.5 system-ui, sans-serif; }
+main { max-width: 1440px; margin: auto; padding: 32px; }
+header { max-width: 830px; }
+h1 { font-size: clamp(2rem, 4vw, 3.5rem); line-height: 1.07; margin: 4px 0 16px; letter-spacing: -.035em; }
+.eyebrow { color: #963524; font-weight: 750; text-transform: uppercase; letter-spacing: .07em; font-size: .78rem; }
+.toolbar { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; margin: 24px 0; }
+button, select { font: inherit; color: inherit; background: white; border: 1px solid #8d958f; border-radius: 4px; padding: 8px 12px; cursor: pointer; }
+button:focus-visible, select:focus-visible { outline: 3px solid #a33a25; outline-offset: 2px; }
+.grid { display: grid; gap: 16px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.card { border: 1px solid #d0d0c6; background: #fffef9; padding: 16px; min-width: 0; }
+h2 { font-size: 1rem; margin: 0; }
+.caption { margin: 4px 0 16px; color: #4e5751; font-size: .84rem; min-height: 2.5em; }
+.workspace { min-height: 234px; position: relative; }
+.workspace.left { text-align: right; }
+.trigger { font-weight: 650; }
+.menu-layout { position: relative; margin-top: 4px; }
+.menu { display: flex; flex-direction: column; border: 1px solid #8d958f; border-radius: 4px; background: white; box-shadow: 0 6px 16px #20232216; width: 47%; text-align: left; }
+.left .parent-menu { margin-left: auto; }
+.menu-row { position: relative; }
+.row { width: 100%; padding: 10px 8px; border: 0; border-radius: 2px; display: flex; justify-content: space-between; gap: 4px; text-align: left; min-height: 44px; font-size: .86rem; }
+.row[aria-expanded="true"], .row:hover { background: #ece8db; }
+.submenu { position: absolute; z-index: 1; top: 0; left: 100%; width: 109%; }
+.left .submenu { left: auto; right: 100%; }
+.result { margin: 0; color: #4e5751; font-size: .84rem; border-top: 1px solid #d0d0c6; padding-top: 8px; }
+small { display: block; margin-top: 24px; }
+@media (max-width: 1000px) { .grid { grid-template-columns: 1fr; } .card { max-width: 540px; } }
+@media (max-width: 420px) { main { padding: 12px; } .card { padding: 12px; } }

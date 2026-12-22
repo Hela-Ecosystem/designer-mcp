@@ -1,0 +1,15 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "node",
+    "strict": true,
+    "skipLibCheck": true,
+    "jsx": "react",
+    "allowUmdGlobalAccess": true,
+    "outDir": "dist",
+    "rootDir": ".",
+    "types": ["react", "react-dom"]
+  },
+  "include": ["*.ts", "*.tsx"]
+}

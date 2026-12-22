@@ -26,3 +26,5 @@ You have access to the `generate_motion_snippet` tool. When requested to add mot
 ## Reference
 
 See `references/motion-dev-guidelines.md` for specific API details.
+
+For nested hover menus with diagonal pointer crossings, use the [pointer-intent submenu recipe](references/pointer-intent-submenus.md). It preserves keyboard and touch activation and includes a runnable React comparison.
