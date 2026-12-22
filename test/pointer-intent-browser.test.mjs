@@ -46,7 +46,9 @@ async function path(page, mode, side="right", pause=false) {
   // Freeze the browser clock across CDP round trips. Real pointer hit-testing
   // still happens; advance the virtual clock to model a continuous trajectory
   // rather than accidentally injecting a 50 ms pause on an oversubscribed runner.
-  await page.clock.pauseAt(new Date(await page.evaluate(() => Date.now()) + 100));
+  // Give the pause command ample future margin under CI contention. Playwright
+  // advances virtual time; this does not introduce a real 30-second wait.
+  await page.clock.pauseAt(new Date(await page.evaluate(() => Date.now()) + 30_000));
   await page.mouse.move(startX+direction*3,d.y+14);
   await page.clock.runFor(10);
   // Move to sibling while aimed at the open flyout's third command.
