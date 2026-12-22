@@ -16,7 +16,10 @@ const files = new Map([
 
 export function demoServer() {
   return createServer(async (req, res) => {
-    const entry = files.get(new URL(req.url ?? "/", "http://localhost").pathname);
+    let pathname;
+    try { pathname = new URL(req.url ?? "/", "http://localhost").pathname; }
+    catch { res.writeHead(400).end(); return; }
+    const entry = files.get(pathname);
     // Root-relative redirect preserves relative module and CSS paths.
     if (req.url === "/") { res.writeHead(302, { location: "/examples/pointer-intent/index.html" }).end(); return; }
     if (req.method !== "GET" || !entry) { res.writeHead(404).end(); return; }

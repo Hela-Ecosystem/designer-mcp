@@ -72,7 +72,14 @@ export function createHoverController(options: {
   function enter(row: number, active: number | null) {
     cancel();
     if (row === active) return;
-    if (active === null || options.mode === "immediate") { finish(row); return; }
+    if (active === null) {
+      // Start intent history at the first open row, not the trigger or an earlier menu.
+      const last = history.at(-1);
+      history = last ? [last] : [];
+      finish(row);
+      return;
+    }
+    if (options.mode === "immediate") { finish(row); return; }
     if (options.mode === "fixed") {
       pending = { row, start: now(), last: history.at(-1) };
       timer = schedule(() => { if (pending) finish(pending.row); }, MAX_DEFER_MS);
